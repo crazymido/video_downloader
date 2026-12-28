@@ -78,7 +78,35 @@ npm run test:download -- <url> [id]    # real download through src/downloader.js
 npm run test:cancel                    # verifies cancel kills the process tree
 ```
 
-## Packaging Windows executables
+## Auto-updates
+
+Packaged installs check [GitHub Releases](https://github.com/crazymido/video_downloader/releases)
+for a newer version ~8 seconds after launch:
+
+- If an update exists it **downloads automatically** in the background
+- A banner offers **Restart now** (silent install + relaunch); the update also installs
+  automatically whenever you quit the app
+- The **vX.Y.Z chip** in the header triggers a manual check (shows "You're up to date" too)
+- Updates never interrupt an active video download
+- *Portable builds* update manually (open the releases page from the banner);
+  `npm start` dev mode skips update checks
+
+## Releasing a new version (auto-built & uploaded by CI)
+
+```powershell
+# 1. bump the version in package.json (e.g. 1.0.0 -> 1.0.1), then:
+git add package.json
+git commit -m "v1.0.1"
+git tag v1.0.1
+git push origin main v1.0.1
+```
+
+Pushing the `v*` tag triggers `.github/workflows/release.yml`, which builds the
+installer + portable exe on GitHub Actions and uploads them — together with
+`latest.yml` (the auto-updater feed) — as assets of the release for that tag.
+Binaries are **not** committed to the repo; releases hold them.
+
+## Packaging Windows executables (local)
 
 ```powershell
 npm run icon     # optional: regenerate build/icon.png from scripts/make-icon.js

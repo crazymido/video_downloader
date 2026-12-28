@@ -172,7 +172,12 @@ async function runSmokeTest() {
         const check = await window.api.checkUpdates();
         await new Promise((r) => setTimeout(r, 1500));
         const st = await window.api.getState();
-        state.update = { check, status: st.updateStatus && st.updateStatus.status, version: st.appVersion };
+        state.update = {
+          check,
+          status: st.updateStatus && st.updateStatus.status,
+          version: st.appVersion,
+          updateError: (st.updateStatus && st.updateStatus.error) || null
+        };
       } catch (e) {
         state.update = { error: String(e) };
       }
