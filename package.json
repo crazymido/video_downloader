@@ -37,6 +37,7 @@
     ],
     "win": {
       "icon": "build/icon.png",
+      "artifactName": "Video-Downloader-Setup-${version}.exe",
       "target": [
         {
           "target": "nsis",
@@ -62,7 +63,7 @@
       "uninstallDisplayName": "Video Downloader"
     },
     "portable": {
-      "artifactName": "Video Downloader Portable.exe"
+      "artifactName": "Video-Downloader-Portable.exe"
     }
   },
   "dependencies": {
